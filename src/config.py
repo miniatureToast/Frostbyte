@@ -12,20 +12,20 @@ os.makedirs(EXPORT_DIR, exist_ok=True)
 # Steps
 DT = 2e-3           # Step interval (sec)
 SUBSTEPS = 40       # Num of calcs per step
-STEPS_COUNT = 1500  # Total steps
+STEPS_COUNT = 2000  # Total steps
 FRAME_INTERVAL = 5  # N steps per frame
 
 # Environment
-MPM_LOWER_BOUND = (-1.5, -1.2, -0.1) 
-MPM_UPPER_BOUND = (2.0, 1.2, 0.8)
+MPM_LOWER_BOUND = (-1.5, -1.5, -0.1) 
+MPM_UPPER_BOUND = (3.6, 1.5, 0.8)
 GRAVITY = (0.0, 0.0, -9.81)    
 GRID_DENSITY = 60
 
 TERRAIN_FRICTION = 1.2
 
 # --- SNOW  ---
-SNOW_SIZE = (1.4, 1.5, 0.15) # width should be 2x-3x of plow width
-SNOW_POS = (0.0, 0.0, SNOW_SIZE[2] * 0.55)
+SNOW_SIZE = (4.2, 1.0, 0.15) # width should be 2x-3x of plow width
+SNOW_POS = (1.4, 0.0, SNOW_SIZE[2] * 0.55)
 
 # STIFFNESS (lower is softer)
 # 1e3 (powder) to 3e4 (compact) to 5e5 (icy)
@@ -40,7 +40,7 @@ SNOW_POISSON_RATIO = 0.12
 SNOW_DENSITY = 150.0
 
 # --- ROBOT --- 
-PLOW_FILE = "assets/straight.obj"
+PLOW_FILE = "assets/plow5.obj"
 
 PLOW_POS = (-0.9, 0.0, 0.001)
 PLOW_MASS = 20.0 # v3 original: 20.5          
