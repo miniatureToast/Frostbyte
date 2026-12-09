@@ -12,40 +12,51 @@ os.makedirs(EXPORT_DIR, exist_ok=True)
 # Steps
 DT = 2e-3           # Step interval (sec)
 SUBSTEPS = 40       # Num of calcs per step
-STEPS_COUNT = 2000  # Total steps
+STEPS_COUNT = 1500  # Total steps
 FRAME_INTERVAL = 5  # N steps per frame
 
-# Environment
-MPM_LOWER_BOUND = (-1.5, -1.5, -0.1) 
-MPM_UPPER_BOUND = (3.6, 1.5, 0.8)
+# --- SNOW  ---
+SNOW_SIZE = (2.0, 1.0, 0.15) # width should be 2x-3x of plow width
+SNOW_POS = (1.4, 0.0, SNOW_SIZE[2] * 0.55)
+
+# environ
+# MPM_LOWER_BOUND = (SNOW_POS[0] - (SNOW_SIZE[0] * 0.5 + 0.5), SNOW_POS[1] - (SNOW_SIZE[1] * 0.5 + 0.5), -0.1) 
+# MPM_UPPER_BOUND = (SNOW_POS[0] + (SNOW_SIZE[0] * 0.5 + 0.5), SNOW_POS[1] + (SNOW_SIZE[1] * 0.5 + 0.5), 0.8)
+MPM_LOWER_BOUND = (0.0, -1.0, -0.1) 
+MPM_UPPER_BOUND = (4.0, 1.0, 0.8)
 GRAVITY = (0.0, 0.0, -9.81)    
-GRID_DENSITY = 60
+GRID_DENSITY = 45 #60
 
 TERRAIN_FRICTION = 1.2
 
-# --- SNOW  ---
-SNOW_SIZE = (4.2, 1.0, 0.15) # width should be 2x-3x of plow width
-SNOW_POS = (1.4, 0.0, SNOW_SIZE[2] * 0.55)
-
 # STIFFNESS (lower is softer)
 # 1e3 (powder) to 3e4 (compact) to 5e5 (icy)
-SNOW_YOUNG_MODULUS = 2.5e4    
+SNOW_YOUNG_MODULUS = 5e3    
 
 # PACKING ability (lower is looser)
 # 0.1 (powder) to 0.2 (compact) to 0.35 (icy)
-SNOW_POISSON_RATIO = 0.12
+SNOW_POISSON_RATIO = 0.15
 
 # DENSITY in kg/m^3 (lower is fluffier)
 # 50.0 (powder) to 200.0 (compact) to 400.0 (icy)
-SNOW_DENSITY = 150.0
+SNOW_DENSITY = 100.0
 
 # --- ROBOT --- 
-PLOW_FILE = "assets/plow5.obj"
+PLOW_FILE = "assets/v3_final.stl"
+#PLOW_FILE = "assets/plow_final.urdf"
+PLOW_POS = (-0.9, 0.0, 0.0)
+PLOW_EULER = (0.0, 0.0, 0.0)  # orientation correction
+PLOW_SCALE = 1.0 # size scale from (units) to m
 
-PLOW_POS = (-0.9, 0.0, 0.001)
-PLOW_MASS = 20.0 # v3 original: 20.5          
-PLOW_DENSITY = 1e9 # v3: 1937.7
-PLOW_FRICTION = 0.03 
+ROBOT_MASS = 25.0         # 21.81 without battery n stuff
+ROBOT_FLOOR_FRICTION = 0.01
+PLOW_SNOW_FRICTION = 0.03 
 
-#PLOW_FORCE = n/a
-PLOW_VELOCITY = 1.5 # x-velocity (m/s)
+WHEEL_RADIUS = 0.10     
+NUM_MOTORS = 4          
+STALL_TORQUE = 17.41    # 17.41 per motor
+NO_LOAD_OMEGA = 37.70  # 37.70  
+TIRE_MU = 0.60         # cold concrete
+
+LATERAL_GRIP_DAMPING = 250.0      # N / (m/s)
+YAW_GRIP_DAMPING = 80.0           # N*m / (rad/s)

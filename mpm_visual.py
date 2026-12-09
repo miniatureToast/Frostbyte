@@ -20,7 +20,8 @@ frame_0_pos = plow_data.iloc[0][["X", "Y", "Z"]].values
 spawn_pos = np.array(config.PLOW_POS)
 
 # load obj mesh
-mesh = trimesh.load(config.PLOW_FILE, force='mesh')
+mesh = trimesh.load(config.PLOW_FILE, force="mesh")
+mesh.apply_scale(config.PLOW_SCALE)
 ps_robot = ps.register_surface_mesh("Robot", mesh.vertices, mesh.faces, color=(1.0, 0.5, 0.0))
 ps_robot.set_edge_width(1.0)
 
@@ -29,7 +30,7 @@ anchor_box.apply_translation([0.0, 0.0, 0.0])
 ps_anchor = ps.register_surface_mesh("WorldAnchor", anchor_box.vertices, anchor_box.faces)
 ps_anchor.set_transparency(0.0) # Completely invisible, purely acts as a spatial anchor!
 
-# register snow point-cloud
+# register snow points
 initial_pcd = o3d.io.read_point_cloud(snow_files[0])
 initial_points = np.asarray(initial_pcd.points)
 ps_snow = ps.register_point_cloud("Snow", initial_points, color=(0.92, 0.96, 1.0))
@@ -49,19 +50,11 @@ def update_frame():
     ps_snow.update_point_positions(np.asarray(pcd.points))
     points = np.asarray(pcd.points)
 
-    # update obj pos from baked frames
-    current_pos = plow_data.iloc[frame_idx][["X", "Y", "Z"]].values
-    transform = np.eye(4)
-
-    # TEMPORAORY
-    # apply 90-deg rotation
-    transform[0:3, 0:3] = np.array([
-        [ 0.0, -1.0,  0.0],
-        [ 1.0,  0.0,  0.0],
-        [ 0.0,  0.0,  1.0]
-    ])
-
-    transform[0:3, 3] = current_pos
+    # pull and update robot state
+    row = plow_data.iloc[frame_idx]
+    quat = [row["qw"], row["qx"], row["qy"], row["qz"]]
+    transform = trimesh.transformations.quaternion_matrix(quat)
+    transform[0:3, 3] = [row["X"], row["Y"], row["Z"]]
     ps_robot.set_transform(transform)
 
 def callback():

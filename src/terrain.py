@@ -8,7 +8,10 @@ def build_environment(scene):
     # solid ground plane
     scene.add_entity(
         morph=gs.morphs.Plane(),
-        material=gs.materials.Rigid(friction=config.TERRAIN_FRICTION),
+        material=gs.materials.Rigid(
+            friction=0.01,                        # Rigid-to-rigid: lets .stl tires glide without static drag
+            coup_friction=config.TERRAIN_FRICTION # Rigid-to-MPM: keeps snow anchored to the floor
+        ),
     )
 
     # mpm snow point-cloud
